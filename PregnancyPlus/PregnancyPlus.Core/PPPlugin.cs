@@ -85,7 +85,7 @@ namespace KK_PregnancyPlus
                 {
                     const string timelineGUID = "PregnancyPlus";//Never change
 
-                    TimelineCompatibility.AddCharaFunctionInterpolable<int, PregnancyPlusCharaController>(
+                    TimelineCompatibility.AddCharaFunctionInterpolable<float, PregnancyPlusCharaController>(
                         timelineGUID, 
                         "0", 
                         "Pregnancy+",
@@ -94,7 +94,7 @@ namespace KK_PregnancyPlus
                             ctrl.MeshInflate(inflationSize, "timeline_interpolable");
                         },
                         null,
-                        (oci, ctrl) => (int)ctrl.infConfig.inflationSize
+                        (oci, ctrl) => ctrl.infConfig.inflationSize
                         );
                 }
             }
