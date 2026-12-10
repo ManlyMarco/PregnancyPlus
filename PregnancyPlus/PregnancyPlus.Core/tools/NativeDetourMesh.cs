@@ -1,13 +1,30 @@
+using System;
 using MonoMod.RuntimeDetour;
 using HarmonyLib;
 using UnityEngine;
 
 namespace KK_PregnancyPlus
 {
-    //This will create and manage the mesh NativeDetour, that forces a mesh to be readable at runtime even if the mesh is marked `isReadable = false`
-    //Note: if other plugins ever use this we will need to be careful not to remove the detour while another plugin is using it...  But for now, I can ignore this
+    //Forces meshes to be readable at runtime even if they are marked `isReadable = false`. Call Apply() before reading, Undo() after.
     public class NativeDetourMesh
     {
+#if KKS
+        //KKS: KKAPI provides a single shared Mesh.canAccess detour for all plugins (only one NativeDetour can exist per method)
+        private IDisposable readableScope;
+
+        internal void Apply()
+        {
+            if (readableScope == null) readableScope = KKAPI.Utilities.MeshUtils.ForceReadable();
+        }
+
+        internal void Undo()
+        {
+            readableScope?.Dispose();
+            readableScope = null;
+        }
+
+        internal void Dispose() => Undo();
+#else
         public NativeDetour nativeDetour;
 
 
@@ -59,6 +76,7 @@ namespace KK_PregnancyPlus
         {
             nativeDetour?.Dispose();                                      
         }
+#endif
     }
 
 }
