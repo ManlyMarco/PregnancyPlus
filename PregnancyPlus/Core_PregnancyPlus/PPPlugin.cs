@@ -100,7 +100,7 @@ namespace KK_PregnancyPlus
         private void OnDestroy()
         {
             //For ScriptEngine reloads
-            Harmony.UnpatchID(GUID);
+            hi?.UnpatchSelf();
             if (PregnancyPlusPlugin.DebugLog.Value)  PregnancyPlusPlugin.Logger.LogInfo($" PregnancyPlus.UnpatchAll "); 
             DebugTools.ClearAllThingsFromCharacter();
         }
