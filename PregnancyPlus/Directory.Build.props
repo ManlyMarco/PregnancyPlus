@@ -14,7 +14,7 @@
 
 		<RootNamespace>KK_PregnancyPlus</RootNamespace>
 
-		<OutputPath>..\bin\$(MSBuildProjectName)\</OutputPath>
+		<OutputPath>..\..\bin\$(MSBuildProjectName)\</OutputPath>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 
 		<OutputType>Library</OutputType>
