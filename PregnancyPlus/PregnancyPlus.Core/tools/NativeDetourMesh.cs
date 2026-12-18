@@ -1,64 +1,24 @@
-using MonoMod.RuntimeDetour;
-using HarmonyLib;
-using UnityEngine;
+using System;
 
 namespace KK_PregnancyPlus
 {
-    //This will create and manage the mesh NativeDetour, that forces a mesh to be readable at runtime even if the mesh is marked `isReadable = false`
-    //Note: if other plugins ever use this we will need to be careful not to remove the detour while another plugin is using it...  But for now, I can ignore this
+    //Forces meshes to be readable at runtime even if they are marked `isReadable = false`. Call Apply() before reading, Undo() after.
+    //Uses KKAPI's shared Mesh.canAccess detour (only one NativeDetour can exist per method, so plugins must not bring their own).
     public class NativeDetourMesh
     {
-        public NativeDetour nativeDetour;
+        private IDisposable readableScope;
 
-
-        //Create the detour when constructor called
-        public NativeDetourMesh()
-        {
-            CreateDetour();
-        }
-
-
-        /// <summary>
-        /// Create a method detour to allow an unreadable mesh to be readable.  Otherwise the clothing can not be read or altered 
-        ///     call .Apply to activate it
-        /// </summary>
-        internal NativeDetour CreateDetour()
-        {              
-            if (nativeDetour != null) nativeDetour.Dispose();
-
-            nativeDetour = new NativeDetour(AccessTools.Property(typeof(Mesh), "canAccess").GetMethod, AccessTools.Method(typeof(NativeDetourMesh), "canAccess"));                                     
-            return nativeDetour;
-        }
-
-
-        //Detour override method
-        public bool canAccess()
-        {
-            return true;
-        }
-
-
-        /// <summary>
-        /// When active, a mesh will act as if is is readable, even when it is marked as isReadable = false by making canAccess() return true
-        ///   Only use this while the mesh is being read/altered by Preg+.  Then call Undo() to set it back to normal to prevent potential plugin conflicts
-        ///   No idea why this works, since unreadable meshes should not exists in CPU memory in the first place.  Does this edit on V-RAM directly?
-        /// </summary>
         internal void Apply()
         {
-            nativeDetour?.Apply();                                      
+            if (readableScope == null) readableScope = KKAPI.Utilities.MeshUtils.ForceReadable();
         }
-
 
         internal void Undo()
         {
-            nativeDetour?.Undo();                                      
+            readableScope?.Dispose();
+            readableScope = null;
         }
 
-
-        internal void Dispose()
-        {
-            nativeDetour?.Dispose();                                      
-        }
+        internal void Dispose() => Undo();
     }
-
 }
