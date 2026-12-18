@@ -9,29 +9,24 @@ using KKAPI.Chara;
 using KKAPI.Utilities;
 using UnityEngine;
 #if KKS || AI
-    using KKAPI.MainGame;
+using KKAPI.MainGame;
 #endif
 
 namespace KK_PregnancyPlus
 {       
     [BepInPlugin(GUID, GUID, Version)]
-    [BepInDependency("com.deathweasel.bepinex.uncensorselector", BepInDependency.DependencyFlags.SoftDependency)]
-    #if KKS
-        [BepInDependency(KoikatuAPI.GUID, "1.26")]
-        [BepInDependency("KKPE", BepInDependency.DependencyFlags.SoftDependency)]
-        [BepInDependency("KK_Pregnancy", BepInDependency.DependencyFlags.SoftDependency)]
-    #elif HS2
-        [BepInDependency(KoikatuAPI.GUID, "1.15")]
-        [BepInDependency("HS2PE", BepInDependency.DependencyFlags.SoftDependency)]
-    #elif AI
-        [BepInDependency(KoikatuAPI.GUID, "1.17")]
-        [BepInDependency("AIPE", BepInDependency.DependencyFlags.SoftDependency)]
-        [BepInDependency("AI_Pregnancy", BepInDependency.DependencyFlags.SoftDependency)]
-    #endif
+    [BepInDependency(KK_Plugins.UncensorSelector.GUID, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(KoikatuAPI.GUID, KoikatuAPI.VersionConst)]
+    [BepInDependency(HSPE.HSPE.GUID, BepInDependency.DependencyFlags.SoftDependency)]
+#if KKS
+    [BepInDependency("KK_Pregnancy", BepInDependency.DependencyFlags.SoftDependency)]
+#elif AI
+    [BepInDependency("AI_Pregnancy", BepInDependency.DependencyFlags.SoftDependency)]
+#endif
     public partial class PregnancyPlusPlugin : BaseUnityPlugin
     {
         public const string GUID = "KK_PregnancyPlus";
-        public const string Version = "7.8";
+        public const string Version = Constants.Version;
         internal static new ManualLogSource Logger { get; private set; }
    
 
@@ -105,7 +100,7 @@ namespace KK_PregnancyPlus
         private void OnDestroy()
         {
             //For ScriptEngine reloads
-            hi?.UnpatchAll(GUID);
+            hi?.UnpatchSelf();
             if (PregnancyPlusPlugin.DebugLog.Value)  PregnancyPlusPlugin.Logger.LogInfo($" PregnancyPlus.UnpatchAll "); 
             DebugTools.ClearAllThingsFromCharacter();
         }

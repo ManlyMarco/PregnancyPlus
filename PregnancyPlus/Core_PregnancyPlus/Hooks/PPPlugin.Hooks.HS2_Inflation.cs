@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿#if HS2
+using HarmonyLib;
 using KKAPI.Maker;
 using KKAPI.Studio;
 using System;
@@ -308,3 +309,4 @@ namespace KK_PregnancyPlus
         }
     }
 }
+#endif
