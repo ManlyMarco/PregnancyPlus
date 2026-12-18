@@ -1,3 +1,4 @@
+#if KKS || AI
 #if KKS
     using ActionGame;    
 #endif
@@ -29,3 +30,4 @@ namespace KK_PregnancyPlus
 
     }
 }
+#endif

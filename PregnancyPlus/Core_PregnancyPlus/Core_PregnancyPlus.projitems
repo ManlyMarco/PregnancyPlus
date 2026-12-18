@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.HS2_Inflation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPGameController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.OverrideEvents.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.MeshInflation.Extras.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.MeshInflation.Transforms.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.MeshInflation.Alteration.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.MeshInflation.Main.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.MeasureBody.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.ClothingOffset.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.FilterVerts.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.BlendShape.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\AnimationCurve.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.Legacy.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.HookEvents.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPCharaController.KK_Pregnancy.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPGui.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPBlendShapeGui.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPBlendShapeGui.Style.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPBlendShapeGui.Gui.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPClothOffsetGui.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPClothOffsetGui.Style.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPClothOffsetGui.Gui.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPGui.Studio.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPGui.Maker.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPGui.ButtonTimer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPPlugin.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)GUI\PPPlugin.PluginConfigGui.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hooks\PPPlugin.Hooks.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hooks\PPPlugin.Hooks.Accessory.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hooks\PPPlugin.Hooks.Clothing.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hooks\PPPlugin.Hooks.Uncensor.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hooks\PPPlugin.Hooks.HSPE.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hooks\PPPlugin.Hooks.KK_Pregnancy.cs" Condition="$(DefineConstants.Contains('KK')) Or $(DefineConstants.Contains('KKS')) Or $(DefineConstants.Contains('AI'))" />
+    <Compile Include="$(MSBuildThisFileDirectory)Hooks\PPPlugin.Hooks.HS2_Inflation.cs" Condition="$(DefineConstants.Contains('HS2'))" />
+    <Compile Include="$(MSBuildThisFileDirectory)PPHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Data\PPData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\NormalsSolver.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\BlendShape\BlendShapeController.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\BlendShape\BlendShapeTools.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\BlendShape\BlendShape.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\ConfigurationManagerAttributes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\Smoothing\SmoothMeshUtils.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\Smoothing\SmoothFilter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)tools\Smoothing\SmoothMesh.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\MeshInflateFlags.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\BindPose\Matrix.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\BindPose\BindPose.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\MeshData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\BindPose\MeshSkinning.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\BindPose\BindPoseList.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\BindPose\MeshOffsetType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\Threading\Threading.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\Threading\ThreadsafeCurve.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\UnityUiTools.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\NativeDetourMesh.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\Debugging\DebugTools.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\Debugging\ErrorCode.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\Debugging\PostInflationDebug.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\Debugging\Timer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\MeshIdentifier.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\BellyInfo.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\TangentSolver.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\BellyTemplate.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tools\Rotation.cs" />
+  </ItemGroup>
+</Project>

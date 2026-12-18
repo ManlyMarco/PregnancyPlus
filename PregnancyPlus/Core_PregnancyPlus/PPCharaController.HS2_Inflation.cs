@@ -1,3 +1,4 @@
+#if AI || HS2
 using System;
 using System.Collections.Generic;
 using KKAPI.Chara;
@@ -9,7 +10,7 @@ using UnityEngine;
 #elif AI
     using AIChara;
     using KKAPI.MainGame;
-#endif        
+#endif
 
 namespace KK_PregnancyPlus
 {
@@ -41,3 +42,4 @@ namespace KK_PregnancyPlus
 
     }
 }
+#endif
